@@ -1,0 +1,25 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  role ENUM('DONOR','ADMIN') NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS donors (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  blood_group VARCHAR(5) NOT NULL,
+  city VARCHAR(50) NOT NULL,
+  phone VARCHAR(15) NOT NULL,
+  availability TINYINT(1) DEFAULT 1,
+  last_donated DATE NULL,
+  user_id INT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_donor_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_donors_blood_city ON donors (blood_group, city);
+CREATE INDEX IF NOT EXISTS idx_donors_bg ON donors (blood_group);
+CREATE INDEX IF NOT EXISTS idx_donors_city ON donors (city);

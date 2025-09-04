@@ -1,0 +1,124 @@
+:root {
+  --primary:#b40026;
+  --bg:#f7f7f7;
+  --radius:6px;
+  --accent:#0077cc;
+  --border:#dadada;
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,sans-serif;
+}
+body {
+  margin:0;
+  background:var(--bg);
+  color:#222;
+}
+a { text-decoration:none; color:var(--accent); }
+nav {
+  background:var(--primary);
+  color:#fff;
+  padding:0.75rem 1rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+nav a { color:#fff; font-weight:500; }
+button, input, select {
+  font:inherit;
+}
+button {
+  cursor:pointer;
+  background:var(--primary);
+  color:#fff;
+  border:1px solid var(--primary);
+  padding:0.5rem 0.9rem;
+  border-radius:var(--radius);
+}
+button.secondary {
+  background:#fff;
+  color:var(--primary);
+}
+.container {
+  max-width:1100px;
+  margin:1.25rem auto;
+  padding:0 1rem;
+}
+.card {
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1rem 1.25rem;
+  margin-bottom:1rem;
+  box-shadow:0 1px 2px rgba(0,0,0,0.05);
+}
+.table-wrapper {
+  overflow-x:auto;
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+}
+th, td {
+  padding:0.6rem 0.5rem;
+  border-bottom:1px solid #eee;
+  text-align:left;
+}
+th {
+  background:#fafafa;
+}
+form .row {
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+form .row > div {
+  flex:1 1 200px;
+  display:flex;
+  flex-direction:column;
+}
+input, select {
+  padding:0.5rem;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  background:#fff;
+}
+.alert {
+  padding:0.75rem 1rem;
+  border-radius:var(--radius);
+  background:#ffe8e8;
+  color:#7a0012;
+  border:1px solid #f5b1b1;
+  margin-bottom:1rem;
+}
+.success {
+  background:#e8ffed;
+  border-color:#9fd9af;
+  color:#134d25;
+}
+.actions {
+  display:flex;
+  gap:0.5rem;
+  flex-wrap:wrap;
+}
+.badge {
+  display:inline-block;
+  padding:0.25rem 0.5rem;
+  border-radius:var(--radius);
+  font-size:0.75rem;
+  font-weight:600;
+  background:#eee;
+}
+.badge.available { background:#d1f9d9; color:#145c22; }
+.badge.unavailable { background:#fbd3d3; color:#7e1414; }
+.filter-bar {
+  display:flex;
+  gap:0.75rem;
+  flex-wrap:wrap;
+  margin-bottom:0.75rem;
+}
+.filter-bar input, .filter-bar select {
+  flex:1 1 140px;
+}
+.protected {
+  font-size:0.85rem;
+  color:#666;
+  margin-top:0.5rem;
+}

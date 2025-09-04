@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Public Donor Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:2rem; }
+    input, select { padding:6px; }
+    table { border-collapse: collapse; width:100%; margin-top:1rem; }
+    th, td { border:1px solid #ccc; padding:6px; }
+    th { background:#f2f2f2; }
+  </style>
+</head>
+<body>
+<h1>Find Blood Donors</h1>
+<form id="searchForm">
+  <label>Blood Group:
+    <select name="bloodGroup">
+      <option value="">Any</option>
+      <option>A+</option><option>A-</option>
+      <option>B+</option><option>B-</option>
+      <option>AB+</option><option>AB-</option>
+      <option>O+</option><option>O-</option>
+    </select>
+  </label>
+  <label>City:
+    <input name="city" />
+  </label>
+  <button type="submit">Search</button>
+</form>
+<table id="results">
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Blood</th><th>City</th><th>Phone</th><th>Available</th>
+    </tr>
+  </thead>
+  <tbody></tbody>
+</table>
+<script>
+  const form = document.getElementById('searchForm');
+  const tbody = document.querySelector('#results tbody');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const params = new URLSearchParams();
+    for (const [k,v] of fd.entries()) if (v) params.append(k,v);
+    const res = await fetch('/api/donors?' + params.toString(), { headers: { 'Authorization':'Bearer PUBLIC_OR_GUEST_TOKEN' }});
+    // This requires a public token approach if you want open search; otherwise remove auth in backend for GET /donors
+    const data = await res.json();
+    tbody.innerHTML = data.map(d => `
+      <tr>
+        <td>${d.id}</td>
+        <td>${d.name}</td>
+        <td>${d.bloodGroup}</td>
+        <td>${d.city}</td>
+        <td>${d.phone}</td>
+        <td>${d.availability ? 'Yes':'No'}</td>
+      </tr>
+    `).join('');
+  });
+</script>
+</body>
+</html>
